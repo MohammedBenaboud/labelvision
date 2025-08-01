@@ -38,3 +38,6 @@ dist/
 
 # Coverage
 coverage/
+
+# API Key
+src/config/deepseek_key.txt

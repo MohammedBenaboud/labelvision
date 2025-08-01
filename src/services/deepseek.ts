@@ -1,6 +1,8 @@
 import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
 
-const DEEPSEEK_API_KEY = 'sk-57e775edece942229d90059e43522471';
+const DEEPSEEK_API_KEY = fs.readFileSync(path.resolve(__dirname, '../config/deepseek_key.txt'), 'utf-8').trim();
 const DEEPSEEK_API_URL = 'https://api.deepseek.com/v1/health-interpret'; // Replace with actual endpoint
 
 export async function getHealthInterpretation(reportText: string) {
