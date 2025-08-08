@@ -1,6 +1,14 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import AppNavigator from './navigation/AppNavigator';
+import { useAuthStore } from './hooks/useAuthStore';
 
 export default function App() {
+  const { login } = useAuthStore();
+
+  useEffect(() => {
+    // Set a mock user on startup
+    login('test@email.com', 'password');
+  }, []);
+
   return <AppNavigator />;
 }
