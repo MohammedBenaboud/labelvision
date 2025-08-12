@@ -1,14 +1,13 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
-import { useAuthStore } from './src/hooks/useAuthStore';
 
 export default function App() {
-  const { login } = useAuthStore();
-
-  useEffect(() => {
-    // Set a mock user on startup
-    login('test@email.com', 'password');
-  }, []);
-
-  return <AppNavigator />;
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="auto" />
+      <AppNavigator />
+    </SafeAreaProvider>
+  );
 }

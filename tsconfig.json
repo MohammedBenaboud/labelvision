@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "module": "commonjs",
+    "module": "es2015",
     "lib": [
       "es6",
       "dom"
@@ -35,7 +35,10 @@
   },
   "exclude": [
     "node_modules",
-    "**/*.spec.ts"
+    "**/*.spec.ts",
+    "venv/**/*",
+    "labelvision/**/*",
+    "labelvision-main/**/*"
   ],
   "extends": "expo/tsconfig.base"
 }

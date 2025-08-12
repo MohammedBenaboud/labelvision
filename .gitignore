@@ -1,0 +1,56 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Expo / React Native
+.expo/
+.expo-shared/
+web-build/
+dist/
+build/
+coverage/
+
+# Native builds (if present)
+ios/
+android/
+*.apk
+*.aab
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+*.swp
+*.swo
+
+# Environment / secrets
+.env
+.env.*
+*.local
+src/config/deepseek_key.txt
+
+# Editors/IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Project-specific
+main.zip
+labelvision/.expo/
+labelvision-main/.expo/

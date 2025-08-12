@@ -1,10 +1,9 @@
-// Translation utility for dynamic language support
+// Translation utility that works with the LanguageProvider context
 
-import { useLanguageStore } from '../hooks/useLanguageStore';
-
-export const t = (key: string): string => {
-  const { translations, language } = useLanguageStore();
-  type TranslationsType = { [lang: string]: { [key: string]: string } };
-  const safeTranslations = translations as TranslationsType;
-  return safeTranslations[language]?.[key] || key;
+// This is a simple fallback translate function for places where we can't use hooks
+export const translateFallback = (key: string): string => {
+  return key; // Returns the key itself as fallback
 };
+
+// The main translation should be done using the useLanguageStore hook directly
+export const t = translateFallback;
