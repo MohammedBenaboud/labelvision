@@ -72,7 +72,7 @@ const UploadScreen: React.FC = () => {
 
     try {
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: [ImagePicker.MediaType.image],
         allowsEditing: true,
         aspect: [4, 3],
         quality: 0.8,
@@ -105,7 +105,7 @@ const UploadScreen: React.FC = () => {
 
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: [ImagePicker.MediaType.image],
         allowsEditing: true,
         aspect: [4, 3],
         quality: 0.8,
@@ -126,58 +126,56 @@ const UploadScreen: React.FC = () => {
     try {
       setProcessing(true);
       
-      // Extract text from image using OCR
-
-      // Manual fallback: prompt user to enter text if OCR is not available
+      // Try OCR via Google Vision, then fallback to manual entry
       let ocrText = '';
-      Alert.prompt(
-        'Enter Report Text',
-        'OCR is not available. Please paste or type the report text for AI analysis.',
-        [
-          {
-            text: 'Cancel',
-            style: 'cancel',
-            onPress: () => { setProcessing(false); return; }
-          },
-          {
-            text: 'OK',
-            onPress: async (inputText) => {
-              ocrText = inputText || '';
-              // Get AI interpretation
-              const analysis = await getOpenAIInterpretation(ocrText);
-              // Create report
-              await uploadReport(selectedImage, ocrText, analysis);
-              if (!isPremium) await incrementUsage();
-              Alert.alert(
-                'Success!',
-                'Your medical report has been processed and analyzed.',
-                [
-                  { text: 'View Results', onPress: () => navigation.navigate('Results' as never) },
-                  { text: 'OK' }
-                ]
-              );
-              setSelectedImage(null);
-              setProcessing(false);
+      try {
+        const { extractTextFromImage } = await import('../../services/ocr');
+        ocrText = await extractTextFromImage(selectedImage);
+      } catch (e) {
+        console.warn('OCR module error, will fallback to manual input:', e);
+      }
+
+      if (!ocrText || ocrText.trim().length === 0) {
+        Alert.prompt(
+          'Enter Report Text',
+          'OCR did not return text. Please paste or type the report text for AI analysis.',
+          [
+            {
+              text: 'Cancel',
+              style: 'cancel',
+              onPress: () => { setProcessing(false); return; }
+            },
+            {
+              text: 'OK',
+              onPress: async (inputText) => {
+                ocrText = (inputText || '').trim();
+                // Get AI interpretation
+                const analysis = await getOpenAIInterpretation(ocrText);
+                // Create report
+                await uploadReport(selectedImage, ocrText, analysis);
+                if (!isPremium) await incrementUsage();
+                Alert.alert(
+                  'Success!',
+                  'Your medical report has been processed and analyzed.',
+                  [
+                    { text: 'View Results', onPress: () => navigation.navigate('Results' as never) },
+                    { text: 'OK' }
+                  ]
+                );
+                setSelectedImage(null);
+                setProcessing(false);
+              }
             }
-          }
-        ],
-        'plain-text'
-      );
-      return;
+          ],
+          'plain-text'
+        );
+        return;
+      }
 
-      // Get AI interpretation
+      // If OCR returned text, continue automatically:
       const analysis = await getOpenAIInterpretation(ocrText);
-
-      // Create report
-      if (selectedImage) {
-        await uploadReport(selectedImage, ocrText, analysis);
-      }
-      
-      // Increment usage for free users
-      if (!isPremium) {
-        await incrementUsage();
-      }
-
+      await uploadReport(selectedImage, ocrText, analysis);
+      if (!isPremium) await incrementUsage();
       Alert.alert(
         'Success!',
         'Your medical report has been processed and analyzed.',
@@ -186,8 +184,9 @@ const UploadScreen: React.FC = () => {
           { text: 'OK' }
         ]
       );
-
       setSelectedImage(null);
+
+
     } catch (error) {
       console.error('Error processing report:', error);
       Alert.alert(

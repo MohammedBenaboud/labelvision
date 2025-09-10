@@ -10,6 +10,7 @@ import {
   Animated,
   ScrollView,
   Platform,
+  Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
@@ -124,9 +125,7 @@ const RegisterScreen: React.FC = () => {
           ]}
         >
           <View style={styles.logoContainer}>
-            <View style={styles.logoBackground}>
-              <Text style={styles.logoText}>L</Text>
-            </View>
+            <Image source={require('../../assets/icon.png')} style={styles.logoImage} resizeMode="contain" />
           </View>
           <Text style={styles.title}>Sign up for your account</Text>
         </Animated.View>
@@ -209,6 +208,7 @@ const RegisterScreen: React.FC = () => {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              underlineColorAndroid="transparent"
             />
           </View>
 
@@ -221,6 +221,9 @@ const RegisterScreen: React.FC = () => {
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
               autoCorrect={false}
+              autoCapitalize="none"
+              underlineColorAndroid="transparent"
+              textContentType="newPassword"
             />
             <TouchableOpacity
               style={styles.eyeIcon}
@@ -243,6 +246,9 @@ const RegisterScreen: React.FC = () => {
               onChangeText={setConfirmPassword}
               secureTextEntry={!showConfirmPassword}
               autoCorrect={false}
+              autoCapitalize="none"
+              underlineColorAndroid="transparent"
+              textContentType="newPassword"
             />
             <TouchableOpacity
               style={styles.eyeIcon}
@@ -268,9 +274,9 @@ const RegisterScreen: React.FC = () => {
             </View>
             <Text style={styles.termsText}>
               I accept and agree to comply with LabVision's{' '}
-              <Text style={styles.termsLink}>Terms and Conditions</Text>
+              <Text style={styles.termsLink} onPress={() => (navigation as any).navigate('Terms')}>Terms and Conditions</Text>
               {' '}and{' '}
-              <Text style={styles.termsLink}>Privacy Policy</Text>
+              <Text style={styles.termsLink} onPress={() => (navigation as any).navigate('Privacy')}>Privacy Policy</Text>
             </Text>
           </TouchableOpacity>
 
@@ -336,23 +342,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 20,
   },
-  logoBackground: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#3B82F6',
-    justifyContent: 'center',
-    alignItems: 'center',
+  logoImage: {
+    width: 80,
+    height: 80,
     marginBottom: 15,
-    shadowColor: '#3B82F6',
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 5,
-  },
-  logoText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: 'white',
   },
   title: {
     fontSize: 24,

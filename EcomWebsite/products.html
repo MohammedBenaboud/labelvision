@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LabVision Shop — Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Navbar (same across pages) -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">LabVision</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_home">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html" data-i18n="nav_shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#categories" data-i18n="nav_categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about" data-i18n="nav_about">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <select id="langSelect" class="form-select form-select-sm" aria-label="Language selector" style="width:auto">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+          <a class="text-decoration-none" href="cart.html" aria-label="Cart"><i class="bi bi-cart3 fs-5 text-dark"></i></a>
+          <a class="text-decoration-none" href="auth.html" aria-label="Login"><i class="bi bi-person fs-5 text-dark"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="py-4 border-bottom bg-light">
+    <div class="container">
+      <h1 class="h3" style="color:#0b1b3b" data-i18n="products_header">All Products</h1>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <aside class="col-12 col-lg-3">
+          <div class="border rounded-3 p-3">
+            <h5 class="mb-3" data-i18n="filters">Filters</h5>
+            <div class="mb-3">
+              <label class="form-label" data-i18n="search_label">Search</label>
+              <input type="text" id="searchInput" class="form-control" data-i18n-placeholder="search_ph" placeholder="Search products...">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" data-i18n="category">Category</label>
+              <select id="categorySelect" class="form-select">
+                <option value="all" selected data-i18n="category_all">All</option>
+                <option value="vitamins" data-i18n="category_vitamins">Vitamins</option>
+                <option value="devices" data-i18n="category_devices">Devices</option>
+                <option value="care" data-i18n="category_care">Personal Care</option>
+                <option value="fitness" data-i18n="category_fitness">Fitness</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" data-i18n="price_range">Price Range</label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="number" id="minPrice" class="form-control" placeholder="Min" data-i18n-placeholder="min" />
+                <span>—</span>
+                <input type="number" id="maxPrice" class="form-control" placeholder="Max" data-i18n-placeholder="max" />
+              </div>
+            </div>
+            <button id="applyFilters" class="btn btn-gold w-100" data-i18n="apply">Apply</button>
+          </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <section class="col-12 col-lg-9">
+          <!-- Sort + Summary -->
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+            <small class="text-muted" id="resultCount">Showing 9 results</small>
+            <div class="d-flex align-items-center gap-2">
+              <label for="sortSelect" class="form-label m-0 small" data-i18n="sort_by">Sort by:</label>
+              <select id="sortSelect" class="form-select form-select-sm" style="max-width: 220px;">
+                <option value="popular" selected data-i18n="sort_popular">Most Popular</option>
+                <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
+                <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div id="productsGrid" class="product-card row g-4">
+            <!-- JS will render cards here for demo purposes -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer bg-dark text-light pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="brand h4">LabVision</div>
+          <p class="mb-0">Your trusted destination for wellness and health products.</p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase">Contact</h6>
+          <ul class="list-unstyled small">
+            <li>Email: support@labvision.shop</li>
+            <li>Phone: +1 (555) 123-4567</li>
+            <li>Address: 123 Wellness Ave, Healthy City</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase">Follow</h6>
+          <div class="d-flex gap-3">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <div class="d-flex justify-content-between small">
+        <span>© <span id="year"></span> LabVision Shop</span>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-decoration-none">Privacy</a>
+          <a href="#" class="text-decoration-none">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script>
+    // Demo data
+    const products = [
+      { id: 1, title: 'Daily Multivitamin', price: 19.99, category: 'vitamins', img: 'https://images.unsplash.com/photo-1573883431205-98b5f10d4d1f?q=80&w=1200&auto=format&fit=crop' },
+      { id: 2, title: 'Smart Body Scale', price: 49.99, category: 'devices', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop' },
+      { id: 3, title: 'Insulated Water Bottle', price: 24.00, category: 'fitness', img: 'https://images.unsplash.com/photo-1518614189406-8f98f4d2d66f?q=80&w=1200&auto=format&fit=crop' },
+      { id: 4, title: 'Vitamin D3', price: 14.50, category: 'vitamins', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop' },
+      { id: 5, title: 'Blood Pressure Monitor', price: 69.00, category: 'devices', img: 'https://images.unsplash.com/photo-1582719478250-3cd7cdbaff24?q=80&w=1200&auto=format&fit=crop' },
+      { id: 6, title: 'Foam Roller', price: 18.99, category: 'fitness', img: 'https://images.unsplash.com/photo-1599050781367-1b03e6b5329d?q=80&w=1200&auto=format&fit=crop' },
+      { id: 7, title: 'Hand Sanitizer', price: 6.50, category: 'care', img: 'https://images.unsplash.com/photo-1584118624012-df056829fbd6?q=80&w=1200&auto=format&fit=crop' },
+      { id: 8, title: 'Vitamin C', price: 12.00, category: 'vitamins', img: 'https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?q=80&w=1200&auto=format&fit=crop' },
+      { id: 9, title: 'Digital Thermometer', price: 9.99, category: 'devices', img: 'https://images.unsplash.com/photo-1582719478250-06a09b76b7a5?q=80&w=1200&auto=format&fit=crop' },
+    ];
+
+    const grid = document.getElementById('productsGrid');
+    const resultCount = document.getElementById('resultCount');
+    const yearSpan = document.getElementById('year');
+
+    function render(items) {
+      grid.innerHTML = items.map(p => `
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100">
+            <img class="card-img-top" src="${p.img}" alt="${p.title}">
+            <div class="card-body">
+              <h5 class="card-title">${p.title}</h5>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">$${p.price.toFixed(2)}</span>
+                <a href="product.html?id=${p.id}" class="btn btn-gold btn-sm" data-i18n="view">View</a>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+      const plural = items.length === 1 ? i18n.t('result_one') : i18n.t('result_other');
+      resultCount.textContent = `${i18n.t('showing')} ${items.length} ${plural}`;
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cat = document.getElementById('categorySelect').value;
+      const min = parseFloat(document.getElementById('minPrice').value) || -Infinity;
+      const max = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+      let filtered = products.filter(p =>
+        (cat === 'all' || p.category === cat) &&
+        (p.price >= min && p.price <= max) &&
+        (p.title.toLowerCase().includes(q))
+      );
+      const sort = document.getElementById('sortSelect').value;
+      if (sort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+      if (sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+      render(filtered);
+    }
+
+    document.getElementById('applyFilters').addEventListener('click', applyFilters);
+    document.getElementById('sortSelect').addEventListener('change', applyFilters);
+
+    // Initial render
+    render(products);
+    yearSpan.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

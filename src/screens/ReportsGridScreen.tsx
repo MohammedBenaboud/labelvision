@@ -152,8 +152,9 @@ const ReportsGridScreen: React.FC = () => {
   };
 
   const openReportDetails = (report: any) => {
-    setSelectedReport(report);
-    setShowDetailModal(true);
+    // Navigate to the dedicated ReportDetail screen with selected report
+    // If your real data comes from useReportStore, pass reportId instead.
+    navigation.navigate('ReportDetail' as never, { report } as never);
   };
 
   const renderReportCard = ({ item: report }: { item: any }) => (

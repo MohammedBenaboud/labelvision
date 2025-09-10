@@ -11,6 +11,7 @@ import {
   Dimensions,
   Platform,
   ScrollView,
+  Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -96,7 +97,7 @@ const LoginScreen: React.FC = () => {
     console.log(`📱 ${provider} login attempt...`);
     try {
       await socialLogin(provider);
-      console.log(`✅ ${provider} login successful!`);
+      console.log(`✅ ${provider} login triggered. Await redirect...`);
     } catch (error) {
       console.error(`❌ ${provider} login failed:`, error);
       const providerName = provider.charAt(0).toUpperCase() + provider.slice(1);
@@ -151,9 +152,7 @@ const LoginScreen: React.FC = () => {
           ]}
         >
           <View style={styles.logoContainer}>
-            <View style={styles.logoBackground}>
-              <Text style={styles.logoText}>L</Text>
-            </View>
+            <Image source={require('../../assets/icon.png')} style={styles.logoImage} resizeMode="contain" />
           </View>
           <Text style={styles.title}>Sign in to your account</Text>
         </Animated.View>
@@ -179,24 +178,26 @@ const LoginScreen: React.FC = () => {
             <Text style={styles.socialButtonText}>Sign In With Google</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.socialButton}
-            onPress={() => handleSocialLogin('apple')}
-            disabled={loading}
-          >
-            <Ionicons name="logo-apple" size={18} color="white" />
-            <Text style={styles.socialButtonText}>Sign In With Apple</Text>
-          </TouchableOpacity>
-
           {Platform.OS === 'ios' && (
-            <TouchableOpacity
-              style={styles.socialButton}
-              onPress={() => handleSocialLogin('icloud')}
-              disabled={loading}
-            >
-              <Ionicons name="cloud" size={18} color="white" />
-              <Text style={styles.socialButtonText}>Sign In With iCloud</Text>
-            </TouchableOpacity>
+            <>
+              <TouchableOpacity
+                style={styles.socialButton}
+                onPress={() => handleSocialLogin('apple')}
+                disabled={loading}
+              >
+                <Ionicons name="logo-apple" size={18} color="white" />
+                <Text style={styles.socialButtonText}>Sign In With Apple</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.socialButton}
+                onPress={() => handleSocialLogin('icloud')}
+                disabled={loading}
+              >
+                <Ionicons name="cloud" size={18} color="white" />
+                <Text style={styles.socialButtonText}>Sign In With iCloud</Text>
+              </TouchableOpacity>
+            </>
           )}
         </Animated.View>
 
@@ -235,6 +236,7 @@ const LoginScreen: React.FC = () => {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              underlineColorAndroid="transparent"
             />
           </View>
 
@@ -247,6 +249,9 @@ const LoginScreen: React.FC = () => {
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
               autoCorrect={false}
+              autoCapitalize="none"
+              underlineColorAndroid="transparent"
+              textContentType="password"
             />
             <TouchableOpacity
               style={styles.eyeIcon}
@@ -355,23 +360,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 30,
   },
-  logoBackground: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#3B82F6',
-    justifyContent: 'center',
-    alignItems: 'center',
+  logoImage: {
+    width: 80,
+    height: 80,
     marginBottom: 15,
-    shadowColor: '#3B82F6',
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 5,
-  },
-  logoText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: 'white',
   },
   title: {
     fontSize: 24,

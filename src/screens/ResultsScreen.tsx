@@ -207,10 +207,18 @@ const ResultsScreen: React.FC = () => {
             <Ionicons name="download" size={20} color={config.theme.colors.primary} />
             <Text style={styles.actionButtonText}>Export to PDF</Text>
           </TouchableOpacity>
-          
+
           <TouchableOpacity style={styles.actionButton} onPress={shareResults}>
             <Ionicons name="share" size={20} color={config.theme.colors.primary} />
             <Text style={styles.actionButtonText}>Share Results</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={styles.actionButton} 
+            onPress={() => navigation.navigate('ReportDetail' as never, { reportId: latestReport.id } as never)}
+          >
+            <Ionicons name="document-text" size={20} color={config.theme.colors.primary} />
+            <Text style={styles.actionButtonText}>View Full Report</Text>
           </TouchableOpacity>
         </View>
 

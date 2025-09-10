@@ -87,9 +87,9 @@ const TabNavigator: React.FC = () => {
 };
 
 const AppStackNavigator: React.FC = () => {
-  const { user, initializing } = useAuth();
+  const { user, initializing, pendingSetPassword } = useAuth();
   
-  console.log('🔄 AppStackNavigator render:', { user: user ? user.email : 'null', initializing });
+  console.log('🔄 AppStackNavigator render:', { user: user ? user.email : 'null', initializing, pendingSetPassword });
 
   // Show loading screen while checking authentication state
   if (initializing) {
@@ -131,17 +131,24 @@ const AppStackNavigator: React.FC = () => {
               gestureEnabled: true,
             }}
           />
+          <Stack.Screen name="Terms" component={require('../screens/TermsScreen').default} />
+          <Stack.Screen name="Privacy" component={require('../screens/PrivacyScreen').default} />
+          <Stack.Screen name="SetPassword" component={require('../screens/SetPasswordScreen').default} />
         </>
       ) : (
         // Main App Stack - ACTUAL LABVISION APP
         <>
-          <Stack.Screen 
-            name="Main" 
-            component={TabNavigator}
-            options={{
-              gestureEnabled: false, // Prevent swipe back to login
-            }}
-          />
+          {pendingSetPassword ? (
+            <Stack.Screen name="SetPassword" component={require('../screens/SetPasswordScreen').default} />
+          ) : (
+            <Stack.Screen 
+              name="Main" 
+              component={TabNavigator}
+              options={{
+                gestureEnabled: false, // Prevent swipe back to login
+              }}
+            />
+          )}
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="Premium" component={PremiumScreen} />
           <Stack.Screen name="Results" component={ResultsScreen} />
@@ -149,6 +156,8 @@ const AppStackNavigator: React.FC = () => {
           <Stack.Screen name="HealthDetails" component={HealthDetailsScreen} />
           <Stack.Screen name="AppointmentsCalendar" component={AppointmentsScreen} />
           <Stack.Screen name="ReportsGrid" component={ReportsGridScreen} />
+          <Stack.Screen name="ReportDetail" component={require('../screens/ReportDetailScreen').default} />
+          <Stack.Screen name="ReportValueDetail" component={require('../screens/ReportValueDetailScreen').default} />
           <Stack.Screen name="Notifications" component={require('../screens/NotificationsScreen').default} />
           <Stack.Screen name="DoctorSelection" component={require('../screens/DoctorSelection').default} />
           <Stack.Screen name="AIChatbot" component={require('../screens/AIChatbot').default} />

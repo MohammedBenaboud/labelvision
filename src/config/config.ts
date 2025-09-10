@@ -1,23 +1,32 @@
 // Configuration file for API keys and settings
-// In production, these should be environment variables or secure storage
+// Secrets must come from environment variables or secure storage.
 
 const config = {
   // API Configuration
   apis: {
     openai: {
-      apiKey: process.env.OPENAI_API_KEY || 'your-openai-api-key',
+      // Read from env only; do not hardcode secrets
+      apiKey: process.env.OPENAI_API_KEY || '',
       baseUrl: 'https://api.openai.com/v1',
       model: 'gpt-4o-mini', // More cost-effective model
     },
     deepseek: {
-      apiKey: process.env.DEEPSEEK_API_KEY || 'your-deepseek-api-key',
+      apiKey: process.env.DEEPSEEK_API_KEY || '',
       baseUrl: 'https://api.deepseek.com/v1',
     },
-    // For OCR - you can use Google Cloud Vision, AWS Textract, or Tesseract.js
+    // Supabase configuration for auth and database
+    supabase: {
+      url: process.env.SUPABASE_URL || '',
+      anonKey: process.env.SUPABASE_ANON_KEY || '',
+    },
+    // For OCR - you can use Google Cloud Vision, OCR.space (fallback), AWS Textract, or Tesseract.js
     ocr: {
-      provider: 'tesseract', // 'tesseract' | 'google-vision' | 'aws-textract'
+      provider: 'google-vision', // 'tesseract' | 'google-vision' | 'aws-textract' | 'ocr-space'
       googleVision: {
-        apiKey: process.env.GOOGLE_VISION_API_KEY || 'your-google-vision-key',
+        apiKey: process.env.GOOGLE_VISION_API_KEY || '',
+      },
+      ocrSpace: {
+        apiKey: process.env.OCR_SPACE_API_KEY || '', // demo key should be set via env
       }
     }
   },

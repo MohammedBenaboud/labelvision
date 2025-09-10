@@ -13,6 +13,7 @@ import {
   StatusBar,
   Platform,
 } from 'react-native';
+import { BannerAd, BannerAdSize, BANNER_ID, buildRequestOptions } from '../../services/ads';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../hooks/AuthContext';
@@ -254,6 +255,7 @@ const HomeScreen: React.FC = () => {
       <ScrollView
         style={styles.container}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 80 }}
       >
         {/* HEADER */}
         <View style={styles.header}>
